@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Involvement vs Investment — shaun.coach</title>
+<meta name="description" content="A framework by George Pransky. Move the sliders to see which pattern you're currently living in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111311;
+    --ink-raised:#1c1f1c;
+    --ink-deep:#0b0c0b;
+    --lime:#c6f432;
+    --lime-hover:#b4e01f;
+    --lime-ink:#5e7b0c;
+    --soft:#f3f5ef;
+    --graphite:#3a3d3a;
+    --grey-500:#888888;
+    --grey-300:#bdbdbd;
+    --line:#e3e3e3;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--white);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  a{color:inherit;text-decoration:none}
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:24px 56px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  header a{font-size:17px;font-weight:800}
+
+  main{
+    max-width:988px;
+    margin:0 auto;
+    padding:32px 56px 96px;
+  }
+
+  .eyebrow{
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--lime);
+  }
+  h1{
+    font-size:56px;
+    line-height:1.02;
+    font-weight:900;
+    letter-spacing:-.035em;
+    text-transform:uppercase;
+    margin:14px 0;
+  }
+  h1 span{color:var(--lime)}
+  .lead{
+    font-size:19px;
+    line-height:1.6;
+    color:var(--grey-300);
+    max-width:640px;
+    margin:0 0 48px;
+  }
+
+  .panels{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+  }
+  @media (max-width:860px){
+    .panels{grid-template-columns:1fr}
+    header,main{padding-left:24px;padding-right:24px}
+    h1{font-size:40px}
+  }
+
+  .card{
+    background:var(--soft);
+    color:var(--ink);
+    border-radius:16px;
+    padding:32px;
+  }
+
+  .slider-row{margin-bottom:28px}
+  .slider-row:last-of-type{margin-bottom:0}
+  .slider-label{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:10px;
+  }
+  .slider-label label{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--graphite);
+  }
+  .slider-value{
+    font-size:22px;
+    font-weight:900;
+    color:var(--lime-ink);
+  }
+  input[type="range"]{
+    width:100%;
+    accent-color:var(--lime-ink);
+  }
+  .slider-ends{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--grey-500);
+    margin-top:6px;
+  }
+
+  .result{
+    background:var(--ink-raised);
+    color:var(--white);
+    border-radius:16px;
+    padding:28px;
+    margin-top:28px;
+  }
+  .result .eyebrow{display:block;margin-bottom:10px}
+  .result p{margin:0;font-size:16px;line-height:1.6}
+
+  .video-card{
+    background:var(--ink-raised);
+    border-radius:22px;
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .video-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--ink-deep);
+  }
+  .video-frame iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+  }
+  .video-note{
+    font-size:14px;
+    line-height:1.6;
+    color:var(--grey-500);
+    margin:0;
+  }
+
+  footer{
+    max-width:988px;
+    margin:0 auto;
+    padding:0 56px 56px;
+    font-size:13px;
+    color:var(--grey-500);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="https://shaun.coach">shaun.coach</a>
+</header>
+
+<main>
+  <span class="eyebrow">The SDC Coaching System</span>
+  <h1>Involvement <span>vs</span> Investment</h1>
+  <p class="lead">A framework by George Pransky. Move the sliders to see which pattern you're currently living in — and what it's costing you.</p>
+
+  <div class="panels">
+
+    <div class="card">
+      <div class="slider-row">
+        <div class="slider-label">
+          <label for="involvement">Involvement</label>
+          <span class="slider-value" id="involvement-value">7</span>
+        </div>
+        <input type="range" id="involvement" min="0" max="10" step="1" value="7">
+        <div class="slider-ends">
+          <span>Checked out</span>
+          <span>Fully present</span>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-label">
+          <label for="investment">Investment</label>
+          <span class="slider-value" id="investment-value">7</span>
+        </div>
+        <input type="range" id="investment" min="0" max="10" step="1" value="7">
+        <div class="slider-ends">
+          <span>No attachment</span>
+          <span>Everything rides on it</span>
+        </div>
+      </div>
+
+      <div class="result">
+        <span class="eyebrow" id="quad-label"></span>
+        <p id="quad-desc"></p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <!-- Replace VIMEO_ID below with the real Vimeo video ID -->
+        <iframe
+          src="https://player.vimeo.com/video/VIMEO_ID"
+          title="Involvement vs Investment — explainer"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="video-note">Watch the breakdown, then play with the sliders to see where you land.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  Involvement vs Investment — framework by George Pransky.
+</footer>
+
+<script>
+  const QUADRANTS = {
+    hiHi: {
+      label: 'High involvement, high investment',
+      desc: "Lots of action, good results over time — but the highs are very high and the lows are very low. It can look like a great business, career or relationship, but it's all tied to outcome: highs feel great because you're smashing it, lows hit hard because you think you didn't do enough. Everything is very personal."
+    },
+    hiLo: {
+      label: 'High involvement, low investment',
+      desc: "Taking action, present in the now, daily turning up as required (rest included). The highs are fine, the lows are fine too. Enjoyment comes from being in the moment — a calm, focused, joy-based life."
+    },
+    loHi: {
+      label: 'Low involvement, high investment',
+      desc: "Complaining, never actually taking action. Anxiety builds, because the outcome matters a great deal but the work isn't going in."
+    },
+    loLo: {
+      label: 'Low involvement, low investment',
+      desc: "Apathetic, uncaring, low energy — depression. Fear of reaching out, asking for referrals, or taking the next step."
+    }
+  };
+
+  const involvementSlider = document.getElementById('involvement');
+  const investmentSlider = document.getElementById('investment');
+  const involvementValue = document.getElementById('involvement-value');
+  const investmentValue = document.getElementById('investment-value');
+  const quadLabel = document.getElementById('quad-label');
+  const quadDesc = document.getElementById('quad-desc');
+
+  function update() {
+    const inv = Number(involvementSlider.value);
+    const invest = Number(investmentSlider.value);
+    involvementValue.textContent = inv;
+    investmentValue.textContent = invest;
+
+    const hiI = inv >= 5;
+    const hiV = invest >= 5;
+    let q;
+    if (hiI && hiV) q = QUADRANTS.hiHi;
+    else if (hiI && !hiV) q = QUADRANTS.hiLo;
+    else if (!hiI && hiV) q = QUADRANTS.loHi;
+    else q = QUADRANTS.loLo;
+
+    quadLabel.textContent = q.label;
+    quadDesc.textContent = q.desc;
+  }
+
+  involvementSlider.addEventListener('input', update);
+  investmentSlider.addEventListener('input', update);
+  update();
+</script>
+
+</body>
+</html>
